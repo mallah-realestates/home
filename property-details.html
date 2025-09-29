@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>تفاصيل العقار - ملاح للعقارات</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #1a1a1a;
+            --gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* إعدادات عامة للصفحة */
+        * {
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html,
+        body {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+
+        .navbar {
+            display: flex;
+            /* يجعل العناصر تترافق في صف واحد */
+            justify-content: space-between;
+            /* يوزع العناصر بالتساوي مع مسافة بينها */
+            align-items: center;
+            /* يمركز العناصر عمودياً */
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            /* لون خلفية داكن */
+            padding: 1rem 2rem;
+            /* هامش داخلي علوي/سفلي 1rem ويمين/يسار 2rem */
+            border-radius: 8px;
+            /* زوايا مدورة */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            /* إضافة ظل خفيف */
+        }
+
+
+        .logo {
+            display: flex;
+            /* يجعل العناصر داخل الحاوية تترافق في صف */
+            align-items: center;
+            /* يمركز العناصر عمودياً */
+        }
+
+        .logo-img {
+            margin-right: 50px;
+            /* بعد الصورة عن طرف الشريط */
+            width: 50px;
+            /* عرض الصورة */
+            height: 50px;
+            /* ارتفاع الصورة */
+            background-color: #3498db;
+            /* لون خلفية مؤقت للصورة */
+            border-radius: 50%;
+            /* يجعل الصورة دائرية */
+            display: flex;
+            /* يستخدم لتمركز المحتوى */
+            justify-content: center;
+            /* يمركز المحتوى أفقيًا */
+            align-items: center;
+            /* يمركز المحتوى عموديًا */
+            color: white;
+            /* لون النص */
+            font-weight: bold;
+            /* سمك الخط */
+            margin-left: 10px;
+            /* هامش أيسر لفصل الصورة عن النص */
+        }
+
+        .logo-text {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            color: white;
+            /* لون النص */
+            font-size: 1.5rem;
+            /* حجم الخط */
+            font-weight: bold;
+            /* سمك الخط */
+        }
+
+
+        .nav-links {
+            display: flex;
+            /* يجعل عناصر القائمة تترافق في صف */
+            list-style: none;
+            /* يزيل التعداد من عناصر القائمة */
+            gap: 50px;
+            /* مسافة بين الزرار */
+        }
+
+
+        .nav-links a {
+            margin-left: 50px;
+            /* بعد تواصل معنا عن اخرة الشريط */
+            overflow: hidden;
+            /* إخفاء أي محتوى يخرج خارج الحدود */
+            color: white;
+            /* لون النص */
+            font-weight: 500;
+            text-decoration: none;
+            /* يزيل التزيين من النص */
+            padding: 0.7rem 1.2rem;
+            /* هامش داخلي */
+            display: block;
+            /* يجعل الرابط يأخذ المساحة الكاملة */
+            /* مهم مشان يطلع لفوق وقت تحط الفارة عليه */
+            transition: all 0.3s ease;
+            /* إضافة تأثير انتقالي سلس */
+            border-radius: 4px;
+            /* زوايا مدورة */
+        }
+
+        .nav-links a i {
+            margin-left: 8px;
+            /* إضافة مسافة بين الأيقونة والنص */
+            width: 16px;
+            /* تحديد عرض ثابت للأيقونات */
+            text-align: center;
+            /* محاذاة الأيقونة في المنتصف */
+        }
+
+        .nav-links a:hover {
+            background-color: #3498db;
+            /* لون خلفية عند التمرير */
+            transform: translateY(-2px);
+            /* تحريك العنصر لأعلى قليلاً عند التمرير */
+        }
+
+
+        .menu-toggle {
+            display: none;
+            /* إخفاء زر القائمة بشكل افتراضي */
+            flex-direction: column;
+            /* ترتيب عناصر الزر في عمود */
+            justify-content: space-between;
+            /* توزيع المساحة بين العناصر */
+            width: 30px;
+            /* عرض الزر */
+            height: 21px;
+            /* ارتفاع الزر */
+            cursor: pointer;
+            /* تغيير شكل المؤشر إلى يد */
+        }
+
+        .menu-toggle span {
+            height: 3px;
+            /* ارتفاع خطوط الزر */
+            width: 100%;
+            /* عرض خطوط الزر */
+            background-color: white;
+            /* لون خطوط الزر */
+            border-radius: 3px;
+            /* زوايا مدورة للخطوط */
+            transition: all 0.3s ease;
+            /* إضافة تأثير انتقالي سلس */
+        }
+
+
+        .property-details-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .property-details-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-gallery {
+            margin-top: 70px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity 0.5s ease;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        .gallery-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .gallery-prev {
+            right: 20px;
+        }
+
+        .gallery-next {
+            left: 20px;
+        }
+
+        .gallery-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-dot.active {
+            background: white;
+            transform: scale(1.3);
+        }
+
+        .thumbnail-gallery {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            overflow-x: auto;
+            background: #f9f9f9;
+            border-top: 1px solid #eee;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 75px;
+            object-fit: contain;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: var(--transition);
+            flex-shrink: 0;
+            border: 2px solid transparent;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            opacity: 1;
+            transform: scale(1.05);
+            border-color: var(--secondary-color);
+        }
+
+        .property-details-content {
+            padding: 30px;
+        }
+
+        .property-details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .property-details-price {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .property-details-status {
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(231, 76, 60, 0.3);
+        }
+
+        .property-details-address {
+            font-size: 1.2rem;
+            color: #5a6c7d;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .property-details-address i {
+            margin-left: 10px;
+            color: var(--secondary-color);
+        }
+
+        .property-details-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 12px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-item i {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            width: 40px;
+            text-align: center;
+        }
+
+        .feature-item span {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .property-details-description {
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-right: 4px solid var(--secondary-color);
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--gradient);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .action-button.secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .action-button.secondary:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: #fff;
+            padding: 50px 0 20px;
+            margin-top: 70px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            color: #fff;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-info i {
+            margin-left: 10px;
+            color: var(--secondary-color);
+            width: 20px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+            color: #ccc;
+        }
+
+        .logo-img {
+            margin-top: 9px;
+        }
+
+        /* تحسينات للجوال */
+        @media (max-width: 768px) {
+
+            .logo-img {
+                margin-top: 9px;
+            }
+
+            /* للشريط العلوي */
+            .logo-img {
+                margin-right: 20px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                /* إظهار زر القائمة على الشاشات الصغيرة */
+            }
+
+            .nav-links .contact {
+                margin-top: -2px;
+            }
+
+            .nav-links a {
+                margin-top: -34px;
+            }
+
+            .nav-links {
+                background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+                /* تدرج لوني للقائمة المنسدلة */
+                border-radius: 0 0 12px 12px;
+                /* زوايا مدورة للأسفل فقط */
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                /* ظل للقائمة المنسدلة */
+                position: absolute;
+                /* تحديد موقع مطلق للقائمة */
+                left: 25px;
+                /* محاذاة لليسار */
+                top: 100px;
+                /* المسافة من الأعلى */
+                width: 50%;
+                /* عرض كامل */
+                flex-direction: column;
+                /* ترتيب العناصر في عمود */
+                align-items: center;
+                /* محاذاة العناصر إلى المركز */
+                padding: 1rem 0;
+                /* هامش داخلي */
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                /* إخفاء القائمة بشكل افتراضي */
+                transition: clip-path 0.4s ease-in-out;
+                /* تأثير انتقالي سلس */
+                z-index: 1000;
+                /* ضمان ظهور القائمة فوق المحتوى */
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(10px) rotate(45deg);
+                /* تدوير وتحريك الشريط الأول ليشكل جزءًا من X */
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+                /* إخفاء الشريط الثاني */
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+                /* تدوير وتحريك الشريط الثالث ليشكل جزءًا من X */
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+                /* إظهار القائمة */
+            }
+
+
+            .property-gallery {
+                height: 300px;
+            }
+
+            .property-details-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .property-details-price {
+                font-size: 1.8rem;
+            }
+
+            .property-details-features {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .property-actions {
+                flex-direction: column;
+            }
+
+            .action-button {
+                min-width: 100%;
+            }
+
+            .footer-container {
+                flex-direction: column;
+            }
+
+            .footer-section {
+                margin-bottom: 30px;
+            }
+
+            .property-details-status {
+                position: absolute;
+                margin-top: 6px;
+                right: 250px;
+            }
+
+            .property-details-container {
+                width: 100%;
+            }
+
+            .image-counter {
+                margin-top: 30px;
+            }
+
+            .fullscreen-toggle {
+                margin-bottom: 20px;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* شريط التقدم للصور */
+        .image-counter {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar ">
+        <div class="logo">
+            <div class="logo-img">
+                <img src="./images/photo_5952058046819714380_x-removebg-preview.png" alt="">
+            </div>
+            <div class="logo-text">ملاح للعقارات</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="contact"><i class="fas fa-envelope"></i> تواصل معنا</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="property-details-container fade-in">
+        <!-- معرض الصور الرئيسي -->
+        <div class="property-gallery">
+            <img id="mainImage" class="main-image" src="" alt="صورة العقار">
+            <div class="image-counter" id="imageCounter">1 / 1</div>
+
+            <!-- أزرار التنقل بين الصور -->
+            <!-- <button class="gallery-nav gallery-prev" onclick="changeImage(-1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="gallery-nav gallery-next" onclick="changeImage(1)">
+                <i class="fas fa-chevron-left"></i>
+            </button> -->
+
+            <!-- النقاط الإرشادية -->
+            <div class="gallery-dots" id="galleryDots"></div>
+        </div>
+
+        <!-- معرض الصور المصغرة -->
+        <div class="thumbnail-gallery" id="thumbnailGallery"></div>
+
+        <div class="property-details-content">
+            <div class="property-details-header">
+                <div class="property-details-price" id="propertyPrice"></div>
+                <div class="property-details-status pulse" id="propertyStatus"></div>
+            </div>
+            <h1 id="propertyTitle"></h1>
+            <div class="property-details-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span id="propertyAddress"></span>
+            </div>
+
+            <div class="property-details-features">
+                <div class="feature-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span id="propertyArea"></span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-bed"></i>
+                    <span id="propertyBedrooms"></span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-bath"></i>
+                    <span id="propertyBathrooms"></span>
+                </div>
+
+            </div>
+
+            <div class="property-details-description" id="propertyDescription"></div>
+
+            <div class="property-actions">
+                <a href="contact.html" class="action-button">
+                    <i class="fas fa-phone-alt"></i> التواصل مع البائع
+                </a>
+                <a href="index.html" class="action-button secondary">
+                    <i class="fas fa-arrow-right"></i> العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>ملاح للعقارات</h3>
+                <p>نقدم لكم أفضل الخدمات العقارية بمهنية عالية وشفافية تامة. نسعى دائمًا لتحقيق أحلام عملائنا في العثور
+                    على العقار المناسب.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="#"><i class="fas fa-tag"></i> عقارات للبيع</a></li>
+                    <li><a href="#"><i class="fas fa-building"></i> عقارات للإيجار</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>اتصل بنا</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> الاعظمة جانب جامع البراء</p>
+                    <p><i class="fas fa-phone"></i> +963999999999</p>
+                    <p><i class="fas fa-envelope"></i> info@malah-realestate.com</p>
+                    <p><i class="fas fa-clock"></i> من الأحد إلى الخميس: 8 ص - 5 م</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2023 ملاح للعقارات. كل الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // متغيرات عالمية للتحكم في المعرض
+        let currentImageIndex = 0;
+        let propertyImages = [];
+
+        // جلب بيانات العقار من localStorage
+        const property = JSON.parse(localStorage.getItem('selectedProperty'));
+
+        // إذا لم تكن هناك بيانات، نستخدم بيانات افتراضية للعرض
+        const defaultProperty = {
+            title: "فيلا فاخرة للبيع في منطقة راقية",
+            price: 2500000,
+            status: "للبيع",
+            address: "دمشق، المالكي",
+            area: 350,
+            bedrooms: 4,
+            bathrooms: 3,
+            description: "فيلا فاخرة للبيع في أحد أرقى أحياء دمشق، تتميز بتصميمها العصري ومساحتها الواسعة. تحتوي على 4 غرف نوم رئيسية، 3 حمامات، صالة كبيرة، مطبخ مجهز بالكامل، وحديقة خاصة. الموقع ممتاز بالقرب من الخدمات والمرافق العامة.",
+            images: [
+                "https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+                "https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+            ]
+        };
+
+        const currentProperty = property || defaultProperty;
+
+        // تعبئة البيانات في الصفحة
+
+        document.getElementById('propertyPrice').textContent = formatPrice(currentProperty.price) + ' $ ' + (currentProperty.status === 'للايجار' ? '/شهر' : '');
+        document.getElementById('propertyStatus').textContent = currentProperty.status;
+        document.getElementById('propertyAddress').textContent = currentProperty.address;
+        document.getElementById('propertyArea').textContent = currentProperty.area + ' م²';
+        document.getElementById('propertyBedrooms').textContent = currentProperty.bedrooms + 'غرفة ';
+        document.getElementById('propertyBathrooms').textContent = currentProperty.direc;
+        document.getElementById('propertyDescription').textContent = currentProperty.description || 'لا يوجد وصف مفصل لهذا العقار.';
+
+        // تعيين الصور
+        propertyImages = currentProperty.images || [];
+        if (propertyImages.length > 0) {
+            document.getElementById('mainImage').src = propertyImages[0];
+            updateImageCounter();
+            createGalleryDots();
+            createThumbnails();
+        }
+
+        document.title = currentProperty.title + ' - ملاح للعقارات';
+
+        // دالة لتنسيق السعر
+        function formatPrice(price) {
+            return new Intl.NumberFormat('ar-SY').format(price);
+        }
+
+        // دالة لتحديث عداد الصور
+        function updateImageCounter() {
+            document.getElementById('imageCounter').textContent = `${currentImageIndex + 1} / ${propertyImages.length}`;
+        }
+
+        // دالة لإنشاء نقاط المعرض
+        function createGalleryDots() {
+            const dotsContainer = document.getElementById('galleryDots');
+            dotsContainer.innerHTML = '';
+
+            propertyImages.forEach((_, index) => {
+                const dot = document.createElement('button');
+                dot.className = `gallery-dot ${index === 0 ? 'active' : ''}`;
+                dot.onclick = () => setImage(index);
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        // دالة لإنشاء الصور المصغرة
+        function createThumbnails() {
+            const thumbnailsContainer = document.getElementById('thumbnailGallery');
+            thumbnailsContainer.innerHTML = '';
+
+            propertyImages.forEach((image, index) => {
+                const thumbnail = document.createElement('img');
+                thumbnail.className = `thumbnail ${index === 0 ? 'active' : ''}`;
+                thumbnail.src = image;
+                thumbnail.alt = `صورة ${index + 1}`;
+                thumbnail.onclick = () => setImage(index);
+                thumbnailsContainer.appendChild(thumbnail);
+            });
+        }
+
+        // دالة لتغيير الصورة الحالية
+        function setImage(index) {
+            if (index >= 0 && index < propertyImages.length) {
+                currentImageIndex = index;
+                document.getElementById('mainImage').src = propertyImages[index];
+                updateImageCounter();
+
+                // تحديث النقاط النشطة
+                document.querySelectorAll('.gallery-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+
+                // تحديث الصور المصغرة النشطة
+                document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+                    thumb.classList.toggle('active', i === index);
+                });
+            }
+        }
+
+        // دالة للتنقل بين الصور
+        function changeImage(direction) {
+            let newIndex = currentImageIndex + direction;
+
+            if (newIndex < 0) {
+                newIndex = propertyImages.length - 1;
+            } else if (newIndex >= propertyImages.length) {
+                newIndex = 0;
+            }
+
+            setImage(newIndex);
+        }
+
+        // إضافة إمكانية التنقل بالسهام في لوحة المفاتيح
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                changeImage(-1); // السهم الأيمن للصورة السابقة (بسبب الاتجاه RTL)
+            } else if (e.key === 'ArrowLeft') {
+                changeImage(1); // السهم الأيسر للصورة التالية (بسبب الاتجاه RTL)
+            }
+        });
+
+        // للقائمة
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        // إضافة حدث النقر لزر القائمة
+        menuToggle.addEventListener('click', function () {
+            this.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // إغلاق القائمة عند النقر على رابط
+        const navLinksItems = document.querySelectorAll('.nav-links a');
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', function () {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // إغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', function (event) {
+            const isClickInsideNav = navLinks.contains(event.target) || menuToggle.contains(event.target);
+
+            if (!isClickInsideNav && navLinks.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // إضافة إمكانية السحب للجوال
+        const galleryElement = document.querySelector('.property-gallery');
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        function handleTouchStart(event) {
+            touchStartX = event.touches[0].clientX;
+        }
+
+        function handleTouchEnd(event) {
+            touchEndX = event.changedTouches[0].clientX;
+            handleSwipe();
+        }
+
+        function handleSwipe() {
+            const diff = touchStartX - touchEndX;
+            const minSwipeDistance = 50;
+
+            if (Math.abs(diff) >= minSwipeDistance) {
+                if (diff > 0) {
+                    changeImage(1);
+                } else {
+                    changeImage(-1);
+                }
+            }
+        }
+
+        galleryElement.addEventListener('touchstart', handleTouchStart, { passive: true });
+        galleryElement.addEventListener('touchend', handleTouchEnd, { passive: true });
+
+        // تبديل الصور تلقائياً كل 5 ثواني
+        let autoSlideInterval = setInterval(() => {
+            if (propertyImages.length > 1) {
+                changeImage(1);
+            }
+        }, 5000);
+
+        // إيقاف التبديل التلقائي عند التفاعل مع المعرض
+        galleryElement.addEventListener('mouseenter', () => {
+            clearInterval(autoSlideInterval);
+        });
+
+        galleryElement.addEventListener('mouseleave', () => {
+            autoSlideInterval = setInterval(() => {
+                if (propertyImages.length > 1) {
+                    changeImage(1);
+                }
+            }, 5000);
+        });
+
+
+
+
+
+
+        // إنشاء زر ملء الشاشة وإضافته إلى المعرض
+        const fullscreenButton = document.createElement('button');
+        fullscreenButton.className = 'fullscreen-toggle';
+        fullscreenButton.innerHTML = '<i class="fas fa-expand"></i>';
+        fullscreenButton.title = 'عرض الصورة في وضع ملء الشاشة';
+
+        // إضافة زر ملء الشاشة إلى معرض الصور
+        document.querySelector('.property-gallery').appendChild(fullscreenButton);
+
+        // إنشاء عناصر وضع ملء الشاشة
+        const fullscreenOverlay = document.createElement('div');
+        fullscreenOverlay.className = 'fullscreen-overlay';
+        fullscreenOverlay.innerHTML = `
+    <div class="fullscreen-container">
+        <img class="fullscreen-image" src="" alt="صورة العقار">
+        <button class="fullscreen-close"><i class="fas fa-times"></i></button>
+        <button class="fullscreen-nav fullscreen-prev"><i class="fas fa-chevron-right"></i></button>
+        <button class="fullscreen-nav fullscreen-next"><i class="fas fa-chevron-left"></i></button>
+        
+       
+    </div>
+`;
+
+        // إضافة الـ overlay إلى body
+        document.body.appendChild(fullscreenOverlay);
+
+        // إضافة أنماط CSS لزر وعرض ملء الشاشة
+        const fullscreenStyles = `
+    .fullscreen-toggle {
+        position: absolute;
+        top: 250px;
+        left: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+        z-index: 5;
+    }
+    
+    .fullscreen-toggle:hover {
+        background: rgba(0, 0, 0, 0.9);
+        transform: scale(1.1);
+    }
+    
+    .fullscreen-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    .fullscreen-overlay.active {
+        display: flex;
+    }
+    
+    .fullscreen-container {
+        position: relative;
+        max-width: 90%;
+        max-height: 90%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .fullscreen-image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    .fullscreen-close {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+    }
+    
+    .fullscreen-close:hover {
+        background: rgba(0, 0, 0, 0.9);
+        transform: scale(1.1);
+    }
+    
+    .fullscreen-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        border: none;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+    }
+    
+    .fullscreen-nav:hover {
+        background: rgba(0, 0, 0, 0.9);
+        transform: translateY(-50%) scale(1.1);
+    }
+    
+    .fullscreen-prev {
+        right: 20px;
+    }
+    
+    .fullscreen-next {
+        left: 20px;
+    }
+    
+ 
+    
+   
+    
+   
+    
+    @media (max-width: 768px) {
+
+
+        .fullscreen-toggle {
+         margin-top: 200px;
+         margin-left: 12px;
+        }
+        
+
+        .fullscreen-container {
+            margin-bottom: 350px;
+        }
+
+        .fullscreen-toggle {
+            top: 10px;
+            left: 10px;
+            width: 40px;
+            height: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .fullscreen-nav {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+        }
+        
+        .fullscreen-prev {
+            right: 10px;
+        }
+        
+        .fullscreen-next {
+            left: 10px;
+        }
+        
+        .fullscreen-close {
+            top: 10px;
+            left: 10px;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+        
+       
+    }
+`;
+
+        // إضافة الأنماط إلى head
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = fullscreenStyles;
+        document.head.appendChild(styleSheet);
+
+        // متغيرات خاصة بوضع ملء الشاشة
+        let isFullscreen = false;
+        let currentFullscreenIndex = 0;
+
+        // دالة لفتح صورة في وضع ملء الشاشة
+        function openFullscreen(index) {
+            if (propertyImages.length === 0) return;
+
+            currentFullscreenIndex = index;
+            fullscreenOverlay.querySelector('.fullscreen-image').src = propertyImages[index];
+
+            fullscreenOverlay.classList.add('active');
+            isFullscreen = true;
+
+            // إيقاف التبديل التلقائي عند فتح وضع ملء الشاشة
+            clearInterval(autoSlideInterval);
+
+            // منع التمرير خلف overlay
+            document.body.style.overflow = 'hidden';
+
+            // تغيير أيقونة الزر عند التفعيل
+            fullscreenButton.innerHTML = '<i class="fas fa-compress"></i>';
+            fullscreenButton.title = 'تصغير الصورة';
+        }
+
+        // دالة لإغلاق وضع ملء الشاشة
+        function closeFullscreen() {
+            fullscreenOverlay.classList.remove('active');
+            isFullscreen = false;
+
+            // إعادة تشغيل التبديل التلقائي بعد إغلاق وضع ملء الشاشة
+            autoSlideInterval = setInterval(() => {
+                if (propertyImages.length > 1) {
+                    changeImage(1);
+                }
+            }, 5000);
+
+            // إعادة التمرير
+            document.body.style.overflow = 'auto';
+
+            // إعادة أيقونة الزر إلى وضعها الطبيعي
+            fullscreenButton.innerHTML = '<i class="fas fa-expand"></i>';
+            fullscreenButton.title = 'عرض الصورة في وضع ملء الشاشة';
+        }
+
+        // دالة للتنقل بين الصور في وضع ملء الشاشة
+        function navigateFullscreen(direction) {
+            if (!isFullscreen) return;
+
+            let newIndex = currentFullscreenIndex + direction;
+
+            if (newIndex < 0) {
+                newIndex = propertyImages.length - 1;
+            } else if (newIndex >= propertyImages.length) {
+                newIndex = 0;
+            }
+
+            currentFullscreenIndex = newIndex;
+            fullscreenOverlay.querySelector('.fullscreen-image').src = propertyImages[newIndex];
+
+        }
+
+
+
+        // إضافة event listener لزر ملء الشاشة
+        fullscreenButton.addEventListener('click', function () {
+            if (!isFullscreen) {
+                openFullscreen(currentImageIndex);
+            } else {
+                closeFullscreen();
+            }
+        });
+
+        // إضافة event listeners لأزرار التحكم في وضع ملء الشاشة
+        fullscreenOverlay.querySelector('.fullscreen-close').addEventListener('click', closeFullscreen);
+        fullscreenOverlay.querySelector('.fullscreen-prev').addEventListener('click', () => navigateFullscreen(-1));
+        fullscreenOverlay.querySelector('.fullscreen-next').addEventListener('click', () => navigateFullscreen(1));
+        fullscreenOverlay.querySelector('.fullscreen-exit').addEventListener('click', closeFullscreen);
+
+        // إغلاق وضع ملء الشاشة عند النقر على overlay (وليس على الصورة)
+        fullscreenOverlay.addEventListener('click', function (e) {
+            if (e.target === fullscreenOverlay) {
+                closeFullscreen();
+            }
+        });
+
+        // إضافة إمكانية التنقل باستخدام لوحة المفاتيح في وضع ملء الشاشة
+        document.addEventListener('keydown', function (e) {
+            if (!isFullscreen) return;
+
+            if (e.key === 'Escape' || e.key === 'F11') {
+                closeFullscreen();
+            } else if (e.key === 'ArrowRight') {
+                navigateFullscreen(-1); // السهم الأيمن للصورة السابقة (بسبب الاتجاه RTL)
+            } else if (e.key === 'ArrowLeft') {
+                navigateFullscreen(1); // السهم الأيسر للصورة التالية (بسبب الاتجاه RTL)
+            }
+        });
+
+        // إضافة إمكانية السحب للجوال في وضع ملء الشاشة
+        let fullscreenTouchStartX = 0;
+
+        fullscreenOverlay.addEventListener('touchstart', function (e) {
+            fullscreenTouchStartX = e.touches[0].clientX;
+        }, { passive: true });
+
+        fullscreenOverlay.addEventListener('touchend', function (e) {
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = fullscreenTouchStartX - touchEndX;
+            const minSwipeDistance = 50;
+
+            if (Math.abs(diff) >= minSwipeDistance) {
+                if (diff > 0) {
+                    navigateFullscreen(1); // سحب لليسار للصورة التالية
+                } else {
+                    navigateFullscreen(-1); // سحب لليمين للصورة السابقة
+                }
+            }
+        }, { passive: true });
+
+        // تحديث زر ملء الشاشة عند تغيير الصورة في المعرض العادي
+        const originalChangeImage = changeImage;
+        changeImage = function (direction) {
+            originalChangeImage(direction);
+
+            // تحديث الفهرس الحالي لزر ملء الشاشة
+            if (!isFullscreen) {
+                currentFullscreenIndex = currentImageIndex;
+            }
+        };
+
+        // تحديث الفهرس الحالي لزر ملء الشاشة عند النقر على الصور المصغرة
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('thumbnail')) {
+                const thumbnails = Array.from(document.querySelectorAll('.thumbnail'));
+                const index = thumbnails.indexOf(e.target);
+                if (index !== -1 && !isFullscreen) {
+                    currentFullscreenIndex = index;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
